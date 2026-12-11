@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d16">
+<title>RTY TOUR BD | Free Fire Tournament</title>
+<style>
+:root{--bg:#090d16;--panel:#121a29;--panel2:#182338;--orange:#ff8a00;--yellow:#ffc247;--text:#f5f7fb;--muted:#9aa8bd;--green:#36d399}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 85% 0%,#263149 0,transparent 32%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;padding-bottom:82px}
+.app{max-width:520px;margin:auto;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;padding:19px 17px 12px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:43px;height:43px;border-radius:13px;background:linear-gradient(145deg,#ffb52e,#f05b00);display:grid;place-items:center;color:#15100a;font-weight:1000;font-size:17px;box-shadow:0 5px 22px #ff8a0040}
+.brand h1{font-size:17px;margin:0;letter-spacing:.5px}
+.brand small{color:var(--muted);font-size:10px;letter-spacing:1.6px}
+.avatar{height:39px;width:39px;border-radius:50%;background:#26364f;border:1px solid #455875;display:grid;place-items:center;font-size:19px}
+.welcome{padding:12px 17px 18px}
+.eyebrow{color:var(--yellow);font-size:11px;font-weight:800;letter-spacing:2px}
+.welcome h2{font-size:26px;line-height:1.2;margin:7px 0}
+.welcome p{color:var(--muted);font-size:13px;margin:0}
+.hero{margin:0 15px 20px;padding:20px;border-radius:20px;min-height:176px;position:relative;overflow:hidden;background:linear-gradient(110deg,#40200e,#a84c08 58%,#f28a13);box-shadow:0 12px 35px #0005}
+.hero:after{content:"⚔";position:absolute;right:12px;bottom:-35px;font-size:145px;color:#ffffff20;transform:rotate(-16deg)}
+.hero .tag{display:inline-block;background:#1a130dcc;color:#ffd58c;border:1px solid #ffcf7a55;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:800}
+.hero h2{font-size:23px;max-width:240px;margin:12px 0 5px;line-height:1.2}
+.hero p{font-size:12px;color:#ffe5c6;margin:0 0 15px}
+.primary{border:0;border-radius:9px;background:#fff;color:#6a3100;font-weight:900;padding:10px 15px;font-size:12px;cursor:pointer}
+.section{padding:0 15px;margin:22px 0}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.section-head h3{font-size:16px;margin:0}
+.section-head a{font-size:11px;color:var(--yellow);text-decoration:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{background:var(--panel);border:1px solid #26344a;border-radius:13px;padding:13px 8px;text-align:center}
+.stat b{display:block;font-size:18px;color:var(--yellow)}
+.stat span{font-size:10px;color:var(--muted)}
+.tournament{background:linear-gradient(145deg,#18243a,#111927);border:1px solid #2b3a52;border-radius:16px;overflow:hidden;margin-bottom:12px}
+.tour-top{padding:13px 14px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,#273750,#172337)}
+.game{font-size:11px;color:#ffcb76;font-weight:800;letter-spacing:.7px}
+.status{font-size:10px;color:#79e6b9;background:#164333;padding:5px 8px;border-radius:20px}
+.tour-body{padding:14px}
+.tour-body h4{font-size:16px;margin:0 0 5px}
+.tour-body p{font-size:11px;color:var(--muted);margin:0 0 13px}
+.details{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:13px}
+.detail{background:#0d1421;border-radius:9px;padding:9px 7px}
+.detail small{display:block;color:var(--muted);font-size:9px}
+.detail b{font-size:12px}
+.join{width:100%;padding:11px;border:0;border-radius:9px;background:linear-gradient(90deg,#ff9d16,#ff6a00);color:#1d1205;font-weight:900;font-size:12px;cursor:pointer}
+.notice{background:var(--panel);border:1px solid #29384e;border-radius:13px;padding:13px;display:flex;gap:11px;align-items:flex-start}
+.notice-icon{width:34px;height:34px;border-radius:10px;background:#3a2a14;display:grid;place-items:center}
+.notice b{font-size:12px}
+.notice p{font-size:11px;color:var(--muted);margin:4px 0 0;line-height:1.5}
+footer{padding:18px;text-align:center;color:#6f7e94;font-size:10px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;display:grid;grid-template-columns:repeat(4,1fr);padding:9px 7px calc(9px + env(safe-area-inset-bottom));background:#0e1522f5;border-top:1px solid #26344a;backdrop-filter:blur(12px);z-index:5}
+nav button{border:0;background:none;color:#8291a8;font-size:10px;display:grid;gap:4px;justify-items:center;cursor:pointer}
+nav button span{font-size:18px}
+nav button.active{color:var(--yellow)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#26364b;color:white;padding:11px 15px;border-radius:10px;font-size:12px;box-shadow:0 8px 25px #0008;display:none;z-index:10;max-width:90%;text-align:center}
+@media(min-width:520px){body{padding-top:16px}.app{border:1px solid #202d40;border-radius:22px;overflow:hidden}.hero{margin-top:3px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><div class="logo">RTY</div><div><h1>RTY TOUR BD</h1><small>FREE FIRE TOURNAMENT</small></div></div>
+  <div class="avatar" aria-label="Profile">👤</div>
+</header>
+
+<section class="welcome">
+  <div class="eyebrow">WELCOME, PLAYER!</div>
+  <h2>গেমে নামো, জিতে নাও! 🔥</h2>
+  <p>তোমার পরবর্তী Free Fire Tournament এখানেই।</p>
+</section>
+
+<section class="hero">
+  <span class="tag">🏆 OFFICIAL TOURNAMENT HUB</span>
+  <h2>তোমার স্কোয়াড প্রস্তুত তো?</h2>
+  <p>Join করো এবং নিজের দক্ষতা দেখাও।</p>
+  <button class="primary" onclick="showMessage('নিচের টুর্নামেন্ট থেকে Join করতে পারবে।')">Explore Tournament →</button>
+</section>
+
+<section class="section">
+  <div class="section-head"><h3>📊 Tournament Overview</h3></div>
+  <div class="stats">
+    <div class="stat"><b>০২</b><span>Demo Events</span></div>
+    <div class="stat"><b>৪৮</b><span>Player Slots</span></div>
+    <div class="stat"><b>৳৫,০০০</b><span>Demo Prize Pool</span></div>
+  </div>
+</section>
+
+<section class="section" id="tournaments">
+  <div class="section-head"><h3>🔥 Upcoming Tournaments</h3><a href="#tournaments">VIEW ALL</a></div>
+
+  <article class="tournament">
+    <div class="tour-top"><span class="game">🎮 FREE FIRE • SOLO</span><span class="status">● Registration Open</span></div>
+    <div class="tour-body">
+      <h4>RTY Solo Battle #01</h4><p>একাই লড়ো, নিজের সেরাটা দেখাও।</p>
+      <div class="details">
+        <div class="detail"><small>ENTRY FEE</small><b>FREE</b></div>
+        <div class="detail"><small>PRIZE POOL</small><b>৳১,০০০</b></div>
+        <div class="detail"><small>PLAYER SLOTS</small><b>৪৮</b></div>
+      </div>
+      <button class="join" onclick="showMessage('এটি Demo। আসল Registration চালু হলে Join করা যাবে।')">JOIN TOURNAMENT</button>
+    </div>
+  </article>
+
+  <article class="tournament">
+    <div class="tour-top"><span class="game">🎮 FREE FIRE • SQUAD</span><span class="status">● Coming Soon</span></div>
+    <div class="tour-body">
+      <h4>RTY Squad Clash #02</h4><p>বন্ধুদের নিয়ে তৈরি করো তোমার স্কোয়াড।</p>
+      <div class="details">
+        <div class="detail"><small>ENTRY FEE</small><b>FREE</b></div>
+        <div class="detail"><small>PRIZE POOL</small><b>৳৪,০০০</b></div>
+        <div class="detail"><small>TEAM SLOTS</small><b>১২</b></div>
+      </div>
+      <button class="join" onclick="showMessage('এই Tournament শিগগিরই আসছে!')">COMING SOON</button>
+    </div>
+  </article>
+  <p style="font-size:10px;color:#8291a8">* উপরের Tournament, Prize ও Slot সংখ্যা শুধু Demo তথ্য।</p>
+</section>
+
+<section class="section">
+  <div class="section-head"><h3>📢 Notice Board</h3><a href="#notice">ALL NOTICE</a></div>
+  <div class="notice" id="notice"><div class="notice-icon">🔔</div><div><b>স্বাগতম RTY TOUR BD-তে!</b><p>এটি আমাদের প্রথম Demo Home Page। অফিসিয়াল Tournament-এর সময়সূচি ও Room Details পরে এখানে প্রকাশ করা হবে।</p></div></div>
+</section>
+
+<footer>© 2026 RTY TOUR BD • Community Tournament Platform<br>Not affiliated with Garena.</footer>
+</div>
+
+<nav>
+  <button class="active" onclick="goToTop(this)"><span>⌂</span>Home</button>
+  <button onclick="goToTournaments(this)"><span>🏆</span>Tournaments</button>
+  <button onclick="showMessage('Leaderboard পরবর্তী ধাপে তৈরি করব।')"><span>📈</span>Rank</button>
+  <button onclick="showMessage('Profile ও Login পরবর্তী ধাপে তৈরি করব।')"><span>👤</span>Profile</button>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+<script>
+let toastTimer;
+function showMessage(message){
+  const toast=document.getElementById('toast');
+  toast.textContent=message;
+  toast.style.display='block';
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>toast.style.display='none',2600);
+}
+function goToTop(button){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function goToTournaments(button){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');
+  document.getElementById('tournaments').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
